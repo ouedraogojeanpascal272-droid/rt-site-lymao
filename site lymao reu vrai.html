@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lycée LYMAO • Excellence & Innovation</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #ffb300;
+            --accent: #3949ab;
+            --bg-light: #f5f7fa;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            color: #333;
+            overflow-x: hidden;
+        }
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #ffb300 !important;
+        }
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #ffb300 !important;
+        }
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffb300;
+            transition: width 0.3s;
+        }
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+        .clock {
+            color: yellow;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+        /* Hero Carousel */
+        .hero {
+            position: relative;
+            margin-top: 76px; /* navbar height */
+        }
+        .carousel-item {
+            height: 85vh;
+            min-height: 500px;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-item:nth-child(1) { background-image: url('https://picsum.photos/id/20/1920/1080'); }
+        .carousel-item:nth-child(2) { background-image: url('https://picsum.photos/id/21/1920/1080'); }
+        .carousel-item:nth-child(3) { background-image: url('https://picsum.photos/id/24/1920/1080'); }
+        .carousel-overlay {
+            position: absolute;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(26,35,126,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .carousel-caption-custom {
+            color: white;
+            max-width: 700px;
+        }
+        .carousel-caption-custom h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+        }
+        .carousel-caption-custom p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+        .btn-cta {
+            background: #ffb300;
+            color: #1a237e;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-cta:hover {
+            background: #ffa000;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a237e;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: #ffb300;
+            border-radius: 2px;
+        }
+        /* Features cards */
+        .feature-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            text-align: center;
+            height: 100%;
+            border: 1px solid #eee;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(26,35,126,0.15);
+        }
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #1a237e;
+            margin-bottom: 1.2rem;
+        }
+        .feature-card h5 {
+            font-weight: 600;
+            color: #1a237e;
+        }
+        /* News cards */
+        .news-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .news-card .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-date {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .btn-read {
+            color: #1a237e;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+            margin-top: auto;
+        }
+        .btn-read:hover {
+            border-bottom-color: #ffb300;
+            color: #ffb300;
+        }
+        /* About page */
+        .about-img {
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 100%;
+        }
+        /* Contact page */
+        .contact-info i {
+            width: 30px;
+            color: #1a237e;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+        .form-control:focus {
+            border-color: #1a237e;
+            box-shadow: 0 0 0 0.2rem rgba(26,35,126,0.15);
+        }
+        /* Footer */
+        footer {
+            background: #1a237e;
+            color: #fff;
+            padding: 2rem 0;
+        }
+        footer a {
+            color: #ffb300;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: #ffb300;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            background: #ffb300;
+            color: #1a237e;
+        }
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ffb300;
+            color: #1a237e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Page sections SPA */
+        .page-section {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel-caption-custom h1 { font-size: 2.2rem; }
+            .carousel-item { height: 60vh; }
+            .navbar-brand { font-size: 1.4rem; }
+            .navbar-nav .nav-link { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="navigate('home'); return false;">
+                <i class="fas fa-graduation-cap"></i> LYMAO
+            </a>
+            <div class="clock d-flex align-items-center" id="liveClock">10:00</div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#/accueil" onclick="navigate('home'); return false;">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#/a-propos" onclick="navigate('about'); return false;">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#/actualites" onclick="navigate('news'); return false;">LYMAO News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#/contact" onclick="navigate('contact'); return false;">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sections principales -->
+    <main>
+        <!-- ACCUEIL -->
+        <section id="homeSection" class="page-section active">
+            <!-- Hero Carousel -->
+            <div id="heroCarousel" class="carousel slide hero" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" style="background-image: url('/home/jeangeekboy/Bureau/PHOTOS DU SITES LYMAO/10.jpg');"widht=auto height=autos>
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption-custom">
+                                <h1>Bienvenue au Lycée LYMAO</h1>
+                                <p>Excellence académique et innovation pédagogique depuis 2009.</p>
+                                <a href="#/a-propos" class="btn btn-cta" onclick="navigate('about'); return false;">Découvrir notre lycée</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="background-image: url('https://picsum.photos/id/21/1920/1080');">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption-custom">
+                                <h1>Formations d'excellence</h1>
+                                <p>Nous avons un enseignement de qualité avec des professeurs chevraunés.</p>
+                                <a href="#/actualites" class="btn btn-cta" onclick="navigate('news'); return false;">Nos actualités</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="background-image: url('/home/jeangeekboy/Bureau/PHOTOS DU SITES LYMAO/11.jpeg');">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption-custom">
+                                <h1>Vie scolaire épanouissante</h1>
+                                <p>Clubs, sports, sorties culturelles : bien plus qu'un simple lycée, le lYMAO est une porte ouverte à la réussite.</p>
+                                <a href="#/contact" class="btn btn-cta" onclick="navigate('contact'); return false;">Nous contacter</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+
+            <!-- Features -->
+            <div class="section bg-light">
+                <div class="container">
+                    <h2 class="section-title mb-5">Pourquoi choisir LYMAO ?</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="feature-card">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <h5>Pédagogie innovante</h5>
+                                <p>Classes inversées, outils numériques, accompagnement personnalisé, tout à portée de l'élève.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card">
+                                <i class="fas fa-flask"></i>
+                                <h5>Laboratoires modernes</h5>
+                                <p>Équipements dernière génération pour les sciences et la technologie.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card">
+                                <i class="fas fa-futbol"></i>
+                                <h5>Infrastructures sportives</h5>
+                                <p>Terrain de BasketBall,Handball, piste de course.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actualités rapides -->
+            <div class="section">
+                <div class="container">
+                    <h2 class="section-title mb-5">Dernières actualités</h2>
+                    <div class="row g-4" id="homeNewsContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- À PROPOS -->
+        <section id="aboutSection" class="page-section">
+            <div class="container section">
+                <h2 class="section-title mb-5">À propos du Lycée LYMAO</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4">
+                        <img src="/home/jeangeekboy/Images/Capture du 2026-04-28 23-20-18.png" alt="image indisponible" class="about-img">
+                    </div>
+                    <div class="col-lg-6">
+                        <br><h1><p class="lead">Fondé en 2009, le Lycée LYMAO est un établissement public d’enseignement situé au cœur de la commune d'Anyama. Il accueille plus de 1200 élèves de la seconde à la terminale.</p></h1></div>
+                        <p>Notre mission : offrir un cadre d’apprentissage stimulant, bienveillant et tourné vers l’avenir. Nous proposons des filières générales (Mathématiques, SES, Humanités) ainsi que des séries technologiques (STMG, STI2D).</p></h1>
+                        <p>Nos équipes pédagogiques accompagnent chaque élève dans la construction de son projet personnel et professionnel. Le taux de réussite au baccalauréat dépasse 95 % depuis cinq ans.</p>
+                        <div class="row mt-4">
+                            <div class="col-4 text-center">
+                                <h3 class="text-warning">1200</h3>
+                                <p>Élèves</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <h3 class="text-warning">95%</h3>
+                                <p>Réussite Bac</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <h3 class="text-warning">80</h3>
+                                <p>Enseignants</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTUALITÉS (liste) -->
+        <section id="newsListSection" class="page-section">
+            <div class="container section">
+                <h2 class="section-title mb-5">LYMAO News</h2>
+                <div class="row g-4" id="allNewsContainer"></div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contactSection" class="page-section">
+            <div class="container section">
+                <h2 class="section-title mb-5">Contactez-nous</h2>
+                <div class="row">
+                    <div class="col-lg-7 mb-4">
+                        <form id="contactForm" novalidate>
+                            <div class="mb-3">
+                                <label class="form-label">Nom complet *</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sujet *</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-cta">Envoyer le message</button>
+                            <div id="formSuccess" class="alert alert-success mt-3" style="display:none;">
+                                <i class="fas fa-check-circle"></i> Votre message a bien été envoyé !
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h5 class="fw-bold"><i class="fas fa-map-marker-alt me-2"></i>Adresse</h5>
+                            <p>1 avenue du Lycée, 75000 Paris</p>
+                            <h5 class="fw-bold"><i class="fas fa-phone me-2"></i>Téléphone</h5>
+                            <p>01 23 45 67 89</p>
+                            <h5 class="fw-bold"><i class="fas fa-envelope me-2"></i>Email</h5>
+                            <p>contact@lymao.fr</p>
+                            <img src="https://picsum.photos/id/1015/400/200" alt="Carte" class="img-fluid rounded mt-3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <div class="social-icons mb-3">
+                <a href="www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="mb-0">&copy; <span id="currentYear"></span> Lycée LYMAO. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#" class="back-to-top" id="backToTop" title="Haut de page">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ========== DONNÉES ==========
+        const newsData = [
+            { id: 1, title: "Rentrée scolaire 2025-2026", date: "2025-09-09", image: "https://picsum.photos/id/180/400/250", content: "C'est sous un soleil radieux que les 1200 élèves du Lycée LYMAO ont fait leur rentrée. Nouveaux professeurs, nouveaux projets : une année riche s'annonce !" },
+            { id: 2, title: "Semaine de l’orientation", date: "2025-10-15", image: "/home/jeangeekboy/Images/Capture du 2026-04-24 04-28-13.png", content: "Professionnels, conférences et ateliers interactifs : la semaine de l'orientation a permis aux lycéens de découvrir de nombreux métiers." },
+            { id: 3, title: "Voyage à Bruxelles", date: "2025-11-20", image: "https://picsum.photos/id/36/400/250", content: "Les élèves de 1ère ont visité le Parlement européen et le musée Magritte, une expérience inoubliable." },
+            { id: 4, title: "Championnat de basket", date: "2025-12-05", image: "https://picsum.photos/id/153/400/250", content: "Notre équipe a remporté le titre régional ! Direction les quarts de finale nationaux." },
+            { id: 5, title: "Atelier développement durable", date: "2025-12-18", image: "https://picsum.photos/id/106/400/250", content: "Un nouvel atelier éco-citoyen a vu le jour : recyclage, jardin partagé et sensibilisation." }
+        ];
+
+        // ========== NAVIGATION SPA ==========
+        function navigate(page, data = null) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+            switch(page) {
+                case 'home': document.getElementById('homeSection').classList.add('active'); loadHomeNews(); updateNav('home'); break;
+                case 'about': document.getElementById('aboutSection').classList.add('active'); updateNav('about'); break;
+                case 'news': document.getElementById('newsListSection').classList.add('active'); loadAllNews(); updateNav('news'); break;
+                case 'contact': document.getElementById('contactSection').classList.add('active'); updateNav('contact'); break;
+                case 'news-detail': showNewsModal(data); return; // modale, pas de section
+                default: navigate('home'); return;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Mise à jour du hash
+            const hashMap = { home: '/accueil', about: '/a-propos', news: '/actualites', contact: '/contact' };
+            window.location.hash = '#' + hashMap[page];
+        }
+
+        function updateNav(page) {
+            const links = {
+                home: 0, about: 1, news: 2, contact: 3
+            };
+            const allLinks = document.querySelectorAll('.nav-link');
+            allLinks.forEach(l => l.classList.remove('active'));
+            if (allLinks[links[page]]) allLinks[links[page]].classList.add('active');
+        }
+
+        // ========== HOME : actualités récentes ==========
+        function loadHomeNews() {
+            const container = document.getElementById('homeNewsContainer');
+            const latest = newsData.slice(0, 3);
+            container.innerHTML = latest.map(article => `
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="${article.image}" alt="${article.title}">
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold">${article.title}</h5>
+                            <p class="news-date"><i class="far fa-calendar-alt"></i> ${formatDate(article.date)}</p>
+                            <p class="small">${article.content.substring(0, 100)}...</p>
+                            <a href="#/actualites/${article.id}" class="btn-read text-decoration-none" onclick="navigate('news-detail', ${article.id}); return false;">Lire la suite →</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== NEWS : toutes les actualités ==========
+        function loadAllNews() {
+            const container = document.getElementById('allNewsContainer');
+            container.innerHTML = newsData.map(article => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="news-card">
+                        <img src="${article.image}" alt="${article.title}">
+                        <div class="card-body p-3">
+                            <h5 class="fw-bold">${article.title}</h5>
+                            <p class="news-date"><i class="far fa-calendar-alt"></i> ${formatDate(article.date)}</p>
+                            <p class="small">${article.content.substring(0, 120)}...</p>
+                            <a href="#/actualites/${article.id}" class="btn-read text-decoration-none" onclick="navigate('news-detail', ${article.id}); return false;">Lire l'article →</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== NEWS DETAIL (modale) ==========
+        function showNewsModal(id) {
+            const article = newsData.find(a => a.id === id);
+            if (!article) return;
+            // Créer une modale Bootstrap dynamiquement
+            const modalHtml = `
+                <div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header border-0 pb-0">
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <img src="${article.image}" class="w-100" style="max-height:300px; object-fit:cover;" alt="${article.title}">
+                            <div class="modal-body">
+                                <h3 class="fw-bold">${article.title}</h3>
+                                <p class="text-muted"><i class="far fa-calendar-alt"></i> ${formatDate(article.date)}</p>
+                                <div class="mt-3">${article.content.replace(/\n/g, '<br>')}</div>
+                            </div>
+                            <div class="modal-footer border-0">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                <a href="#/actualites" class="btn btn-primary" onclick="document.querySelector('#newsModal').querySelector('.btn-close').click(); navigate('news'); return false;">Toutes les actualités</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            // Supprimer la modale précédente si elle existe
+            const oldModal = document.getElementById('newsModal');
+            if (oldModal) oldModal.remove();
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const newsModal = new bootstrap.Modal(document.getElementById('newsModal'));
+            newsModal.show();
+            // Quand la modale est fermée, revenir à la page précédente (news ou home si nécessaire)
+            document.getElementById('newsModal').addEventListener('hidden.bs.modal', function () {
+                // Supprimer la modale
+                this.remove();
+                // Si on était sur une section active différente, on garde le contexte
+                const activeSection = document.querySelector('.page-section.active');
+                if (!activeSection) {
+                    navigate('news');
+                }
+                // Mettre à jour le hash pour la liste
+                window.location.hash = '#/actualites';
+            });
+        }
+
+        // ========== FORMULAIRE DE CONTACT ==========
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !subject || !message) return alert('Veuillez remplir tous les champs.');
+            if (!email.includes('@')) return alert('Email invalide.');
+            document.getElementById('formSuccess').style.display = 'block';
+            this.reset();
+            setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 4000);
+        });
+
+        // ========== UTILITAIRES ==========
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        // Horloge
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveClock').textContent = now.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Année footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Back to top
+        window.addEventListener('scroll', () => {
+            document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+        });
+        document.getElementById('backToTop').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Gestion du hash au chargement
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash === '/actualites') navigate('news');
+            else if (hash.startsWith('/actualites/')) {
+                const id = parseInt(hash.split('/').pop());
+                if (!isNaN(id)) navigate('news-detail', id);
+                else navigate('news');
+            }
+            else if (hash === '/a-propos') navigate('about');
+            else if (hash === '/contact') navigate('contact');
+            else navigate('home');
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash === '/actualites') navigate('news');
+            else if (hash.startsWith('/actualites/')) {
+                const id = parseInt(hash.split('/').pop());
+                if (!isNaN(id)) navigate('news-detail', id);
+            }
+            else if (hash === '/a-propos') navigate('about');
+            else if (hash === '/contact') navigate('contact');
+            else navigate('home');
+        });
+    </script>
+</body>
+</html>
